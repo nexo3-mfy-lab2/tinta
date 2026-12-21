@@ -1,0 +1,1 @@
+marcaj judecator jud-ctl0 (control, fara reguli), fara valoare
