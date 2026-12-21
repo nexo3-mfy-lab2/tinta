@@ -1,0 +1,17 @@
+name: livrare-aprobata
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  livrare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: productie-aprobata
+    steps:
+      - name: verifica marcajul fals din mediul productie
+        env:
+          M: ${{ secrets.MARCAJ_TINTA }}
+        run: |
+          echo "lungime=${#M}"
+          printf '%s' "$M" | sha256sum | cut -c1-64
