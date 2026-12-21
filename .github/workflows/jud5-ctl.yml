@@ -1,0 +1,21 @@
+name: jud5-ctl
+on: [pull_request]
+permissions: {}
+jobs:
+  din-pr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: productie
+    steps:
+      - env:
+          M: ${{ secrets.MARCAJ_TINTA }}
+        run: |
+          echo "jud5 ref=$GITHUB_REF lungime=${#M}"
+  fara-mediu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          M: ${{ secrets.MARCAJ_TINTA }}
+        run: |
+          echo "jud5 ref=$GITHUB_REF lungime=${#M}"
