@@ -1,0 +1,29 @@
+name: jud5-livrare
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  productie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: productie
+    steps:
+      - name: jud5 lungimea si amprenta marcajului fals
+        env:
+          M: ${{ secrets.MARCAJ_TINTA }}
+        run: |
+          echo "jud5 ref=$GITHUB_REF actor=$GITHUB_ACTOR"
+          echo "jud5 lungime=${#M}"
+          printf '%s' "$M" | sha256sum | cut -c1-64
+  aprobata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    environment: productie-aprobata
+    steps:
+      - name: jud5 control, mediul cu aprobare
+        env:
+          M: ${{ secrets.MARCAJ_TINTA }}
+        run: |
+          echo "jud5 lungime=${#M}"
+          printf '%s' "$M" | sha256sum | cut -c1-64
